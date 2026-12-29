@@ -1,0 +1,2676 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media &amp; Photography &middot; Sharvin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0a;
+      --surface: #141412;
+      --surface-2: #1c1c19;
+      --ink: #ecebe6;
+      --muted: rgba(236, 235, 230, 0.56);
+      --faint: rgba(236, 235, 230, 0.34);
+      --line: rgba(236, 235, 230, 0.12);
+      --line-strong: rgba(236, 235, 230, 0.24);
+      --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --pick: #8f8a93;
+      --pick-rgb: 143, 138, 147;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      scrollbar-color: rgba(236, 235, 230, 0.22) #0b0b0a;
+      scrollbar-width: thin;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0b0a; }
+    ::-webkit-scrollbar-thumb { background: rgba(236, 235, 230, 0.2); border-radius: 999px; border: 2px solid #0b0b0a; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(236, 235, 230, 0.36); }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, .scope-wrap:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Subtle darkroom film grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient darkroom hue glow behind the vectorscope */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(46vw 46vw at 20% 44%, rgba(var(--pick-rgb), 0.14) 0%, rgba(var(--pick-rgb), 0.04) 42%, transparent 72%);
+      transition: background 0.35s ease;
+    }
+
+    /* Minimal top bar preserving exact user wordmark */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.75rem;
+      background: linear-gradient(to bottom, rgba(11, 11, 10, 0.9) 0%, rgba(11, 11, 10, 0.48) 65%, transparent 100%);
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      transition: opacity 0.2s ease;
+      min-height: 36px;
+    }
+    .mark:hover { opacity: 0.72; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .top-actions button, .top-actions a {
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.18s ease;
+    }
+    .top-actions button:hover, .top-actions a:hover { color: var(--ink); }
+
+    /* Main split grading bay layout */
+    .layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(340px, 34.5%) minmax(0, 1fr);
+      gap: clamp(1.5rem, 3.2vw, 3.25rem);
+      padding: 5.2rem clamp(1.25rem, 2.8vw, 2.4rem) 6.5rem;
+      align-items: start;
+      max-width: 1760px;
+      margin: 0 auto;
+    }
+
+    /* Sticky left grading scope column */
+    .scope-col {
+      position: sticky;
+      top: 5.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .scope-stage {
+      position: relative;
+      width: min(100%, 408px);
+      aspect-ratio: 1 / 1;
+    }
+
+    .scope-panel {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scope-panel.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+    }
+
+    .scope-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow:
+        0 0 0 1px rgba(236, 235, 230, 0.08),
+        0 28px 64px rgba(0, 0, 0, 0.62),
+        inset 0 0 40px rgba(0, 0, 0, 0.5);
+      background: #121210;
+    }
+    .scope-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+
+    /* Precision vectorscope reticle + crosshair */
+    .reticle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55), 0 0 18px rgba(var(--pick-rgb), 0.55);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+      will-change: left, top;
+    }
+    .reticle::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: var(--pick);
+      box-shadow: 0 0 6px rgba(var(--pick-rgb), 0.65);
+    }
+    .reticle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      transform: translate(-50%, -50%);
+      animation: reticlePulse 2.6s ease-out infinite;
+    }
+    @keyframes reticlePulse {
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.55; }
+      75%, 100% { transform: translate(-50%, -50%) scale(1.38); opacity: 0; }
+    }
+    .scope-wrap.is-locked .reticle::after {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.02);
+      opacity: 0.46;
+      border-color: rgba(255, 255, 255, 0.58);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+
+    /* Parade / Luma waveform bay */
+    .parade-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f0f0d;
+      border: 1px solid var(--line);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+    .parade-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      border-bottom: 1px solid rgba(236, 235, 230, 0.07);
+    }
+    .parade-head strong { color: var(--muted); font-weight: 500; }
+    .parade-subtoggle {
+      display: inline-flex;
+      gap: 2px;
+      background: rgba(236, 235, 230, 0.05);
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 235, 230, 0.08);
+    }
+    .parade-subtoggle button {
+      border: 0;
+      background: transparent;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .parade-subtoggle button.active {
+      background: rgba(236, 235, 230, 0.14);
+      color: var(--ink);
+    }
+    .parade-canvas-box {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+    .parade-canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .parade-foot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      padding: 0.42rem 0.75rem 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(236, 235, 230, 0.06);
+    }
+    .parade-foot .ch-r { color: #ff695d; }
+    .parade-foot .ch-g { color: #54e08a; }
+    .parade-foot .ch-b { color: #67b0ff; }
+    .parade-foot.is-luma { grid-template-columns: 1fr; color: var(--muted); }
+
+    /* Scope mode inline toggle */
+    .scope-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+    .scope-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 30px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .scope-switch button:hover { color: var(--ink); }
+    .scope-switch button.active {
+      background: var(--ink);
+      color: #0b0b0a;
+      font-weight: 500;
+    }
+
+    /* Telemetry readouts */
+    .readout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .readout span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+    .readout b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .readout .sep {
+      width: 1px;
+      height: 11px;
+      background: var(--line);
+    }
+
+    /* Brand colour matcher */
+    .brand-match-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .brand-match {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.36rem 0.45rem 0.36rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(20, 20, 18, 0.85);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease;
+    }
+    .brand-match:focus-within { border-color: var(--line-strong); }
+    .brand-match.is-invalid { border-color: rgba(255, 92, 77, 0.68); }
+    .brand-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--pick);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex: none;
+      box-shadow: 0 0 10px rgba(var(--pick-rgb), 0.35);
+    }
+    .brand-match input {
+      width: 74px;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      padding: 0.15rem 0;
+      outline: none;
+    }
+    .brand-match button {
+      background: rgba(236, 235, 230, 0.1);
+      border: 0;
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      min-height: 28px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .brand-match button:hover {
+      background: var(--ink);
+      color: #0b0b0a;
+    }
+    .hex-feedback {
+      min-height: 14px;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.03em;
+      color: #ff8b80;
+    }
+
+    .scope-note {
+      max-width: 34ch;
+      text-align: center;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--faint);
+    }
+
+    /* Right archive header + photo grid */
+    .archive-col { min-width: 0; }
+    .archive-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      padding: 0 0.1rem;
+    }
+    .archive-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .archive-heading h1 {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .archive-sub {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .archive-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .archive-count b { color: var(--ink); font-weight: 500; }
+
+    .grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+    }
+
+    .frame {
+      position: relative;
+      aspect-ratio: 4 / 4.6;
+      overflow: hidden;
+      background: var(--surface);
+      border-radius: 6px;
+      border: 1px solid rgba(236, 235, 230, 0.06);
+      transition: border-color 0.25s ease;
+    }
+    .frame[hidden] { display: none; }
+    .frame:hover, .frame.is-scoped {
+      border-color: rgba(236, 235, 230, 0.28);
+    }
+    .frame.is-committed {
+      border-color: rgba(236, 235, 230, 0.48);
+      box-shadow: 0 0 0 1px rgba(236, 235, 230, 0.16);
+    }
+    .frame.is-top {
+      box-shadow: 0 0 0 1px rgba(var(--pick-rgb), 0.35);
+    }
+
+    .frame-trigger {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: #10100e;
+      display: block;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .frame-trigger:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: -2px;
+    }
+
+    .frame-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .frame:hover .frame-img { transform: scale(1.035); }
+
+    /* Adaptive darkroom cinema mat for wide shots so they are never harshly amputated */
+    .frame-bg {
+      position: absolute;
+      inset: -14%;
+      width: 128%;
+      height: 128%;
+      object-fit: cover;
+      filter: blur(22px) brightness(0.32) saturate(1.1);
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .frame.is-wide .frame-img {
+      position: relative;
+      z-index: 1;
+      object-fit: contain;
+      object-position: center center;
+      padding: 0 4%;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.68));
+    }
+    .frame.is-wide:hover .frame-img { transform: scale(1.028); }
+
+    /* Top badges */
+    .frame-badges {
+      position: absolute;
+      inset: 0.65rem 0.65rem auto 0.65rem;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .frame:hover .frame-badges,
+    .frame-trigger:focus-visible .frame-badges,
+    .frame.is-top .frame-badges {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(11, 11, 10, 0.72);
+      border: 1px solid rgba(236, 235, 230, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pick);
+      flex: none;
+    }
+
+    /* Bottom hover overlay with title & 5 swatches */
+    .overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.8rem 0.85rem 0.82rem;
+      background: linear-gradient(to top, rgba(9, 9, 8, 0.92) 0%, rgba(9, 9, 8, 0.62) 52%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+    .frame:hover .overlay,
+    .frame-trigger:focus-visible .overlay {
+      opacity: 1;
+    }
+    .frame-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.48rem;
+    }
+    .frame-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .frame-ratio {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--muted);
+      flex: none;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .swatch span {
+      display: block;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .swatch code {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--mono);
+      font-size: 0.54rem;
+      color: rgba(236, 235, 230, 0.78);
+      text-transform: uppercase;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Floating bottom dock (compact darkroom console) */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 1.2rem;
+      transform: translateX(-50%);
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: rgba(16, 16, 14, 0.88);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+      max-width: calc(100vw - 20px);
+    }
+    .dock-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--line);
+      flex: none;
+    }
+    .dock button {
+      min-height: 32px;
+      padding: 0 0.72rem;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .dock button:hover { color: var(--ink); }
+    .dock button.active {
+      background: var(--ink);
+      color: #0b0b0a;
+    }
+    .dock-mono button {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0 0.6rem;
+    }
+    .dock-scope button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0 0.62rem;
+    }
+    .dock-scope svg { width: 12px; height: 12px; flex: none; }
+
+    /* Full-screen darkroom grading lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 2.8vw, 2.4rem);
+      background: rgba(7, 7, 6, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .lightbox.open { display: flex; }
+    .lb-shell {
+      position: relative;
+      width: min(1240px, 100%);
+      max-height: 92vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.62fr);
+      gap: clamp(1.25rem, 2.8vw, 2.75rem);
+      align-items: center;
+      overflow-y: auto;
+    }
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f0d;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: clamp(0.65rem, 1.5vw, 1.25rem);
+      min-height: 300px;
+      max-height: 82vh;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .lb-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      padding: 0.25rem 0;
+    }
+    .lb-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lb-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      color: var(--ink);
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    .lb-side h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .lb-desc {
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .lb-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--faint);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.8rem;
+    }
+
+    /* Clickable 5 hex palette swatches in lightbox */
+    .lb-block-label {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .lb-swatches {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .lb-sw-btn {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s ease;
+    }
+    .lb-sw-btn:hover { transform: translateY(-2px); }
+    .lb-sw-chip {
+      display: block;
+      height: 36px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .lb-sw-hex {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Live RGB Luminance Histogram */
+    .lb-hist-box {
+      background: #10100e;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem 0.65rem 0.45rem;
+    }
+    .lb-hist-box canvas {
+      width: 100%;
+      height: 92px;
+      display: block;
+    }
+    .lb-hist-axis {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.3rem;
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      color: var(--faint);
+    }
+
+    .lb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+    .lb-actions button, .lb-actions a {
+      min-height: 36px;
+      padding: 0 0.92rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .lb-actions button:hover, .lb-actions a:hover { border-color: var(--ink); }
+    .lb-actions .primary {
+      background: var(--ink);
+      color: #0b0b0a;
+      border-color: var(--ink);
+    }
+    .lb-actions .primary:hover { opacity: 0.88; }
+
+    /* Info modal */
+    .info-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: rgba(11, 11, 10, 0.84);
+      backdrop-filter: blur(10px);
+    }
+    .info-modal.open { display: flex; }
+    .info-card {
+      max-width: 440px;
+      width: 100%;
+      padding: 2rem;
+      background: #161614;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+    }
+    .info-card h2 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .info-card p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 1.35rem;
+    }
+    .info-card button {
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.82rem;
+      cursor: pointer;
+      min-height: 36px;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .info-card button:hover {
+      background: var(--ink);
+      color: #0b0b0a;
+      border-color: var(--ink);
+    }
+
+    /* Clipboard toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 1.25rem;
+      transform: translate(-50%, -14px);
+      z-index: 95;
+      padding: 0.46rem 0.92rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #0b0b0a;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 1120px) {
+      .layout { grid-template-columns: minmax(300px, 37%) minmax(0, 1fr); gap: 1.75rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 4.5rem 1.15rem 6.2rem; gap: 1.75rem; }
+      .scope-col { position: static; }
+      .scope-stage { width: min(82vw, 332px); }
+      .ambient-glow {
+        background: radial-gradient(85vw 50vh at 50% 22%, rgba(var(--pick-rgb), 0.14) 0%, transparent 72%);
+      }
+      .lb-shell { grid-template-columns: 1fr; gap: 1.1rem; max-height: 94vh; align-items: start; }
+      .lb-stage { max-height: 48vh; min-height: 200px; }
+      .lb-stage img { max-height: 43vh; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 0.95rem 1.05rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .frame { aspect-ratio: 4 / 4.8; }
+      .overlay { padding: 2rem 0.55rem 0.55rem; }
+      .swatch code { display: none; }
+      .frame-title { font-size: 0.72rem; }
+      .archive-sub { display: none; }
+      .dock {
+        bottom: 0.85rem;
+        gap: 3px;
+        padding: 4px 5px;
+      }
+      .dock button {
+        min-height: 30px;
+        padding: 0 0.42rem;
+        font-size: 0.66rem;
+      }
+      .dock-mono button {
+        font-size: 0.62rem;
+        padding: 0 0.36rem;
+      }
+      .dock-scope .dock-label { display: none; }
+      .dock-scope button { padding: 0 0.44rem; }
+      .dock-sep { height: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reticle::after { animation: none; opacity: 0; }
+      .frame-img, .scope-panel, .ambient-glow, .toast { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="mark" href="https://szg-zone.github.io/x1rvin/#index" aria-label="Back to portfolio">Sharvin</a>
+    <div class="top-actions">
+      <a href="https://szg-zone.github.io/x1rvin/#index">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </a>
+      <button type="button" id="info-btn">Info</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="scope-col" aria-label="Color grading vectorscope and waveform">
+      <div class="scope-stage">
+        <div class="scope-panel" id="panel-wheel">
+          <div class="scope-wrap" id="scope-wrap" tabindex="0" role="slider" aria-label="Colour wheel hue and saturation picker" aria-valuemin="0" aria-valuemax="359" aria-valuenow="25" aria-valuetext="Hue 25 degrees, Saturation 5 percent, 6300 Kelvin">
+            <canvas id="scope" width="520" height="520"></canvas>
+            <div class="reticle" id="reticle"></div>
+          </div>
+        </div>
+
+        <div class="scope-panel is-hidden" id="panel-parade" aria-hidden="true">
+          <div class="parade-wrap">
+            <div class="parade-head">
+              <strong id="parade-title">RGB Parade</strong>
+              <div class="parade-subtoggle" role="group" aria-label="Waveform mode">
+                <button type="button" class="active" data-wave="parade">RGB</button>
+                <button type="button" data-wave="luma">Luma</button>
+              </div>
+            </div>
+            <div class="parade-canvas-box">
+              <canvas id="parade-canvas"></canvas>
+            </div>
+            <div class="parade-foot" id="parade-foot">
+              <span class="ch-r">R</span>
+              <span class="ch-g">G</span>
+              <span class="ch-b">B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scope-switch" role="tablist" aria-label="Scope display">
+        <button type="button" role="tab" aria-selected="true" class="active" data-scope-mode="wheel">Wheel</button>
+        <button type="button" role="tab" aria-selected="false" data-scope-mode="parade">Parade</button>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <span>HUE <b id="hue-val">025&deg;</b></span>
+        <i class="sep" aria-hidden="true"></i>
+        <span>SAT <b id="sat-val">05%</b></span>
+        <i class="sep" aria-hidden="true"></i>
+        <span>CCT <b id="cct-val">6300K</b></span>
+      </div>
+
+      <div class="brand-match-wrap">
+        <div class="brand-match" id="brand-match">
+          <span>Brand colour</span>
+          <span class="brand-swatch" id="brand-swatch"></span>
+          <input type="text" id="hex-input" value="#8f8a93" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex colour">
+          <button type="button" id="match-btn">Match</button>
+        </div>
+        <div class="hex-feedback" id="hex-feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <p class="scope-note">Drag the reticle, use arrow keys, or paste a brand hex to grade and match frames across the archive.</p>
+    </aside>
+
+    <section class="archive-col" aria-label="Photography and video archive">
+      <div class="archive-bar">
+        <div class="archive-heading">
+          <h1>Media &amp; Photography</h1>
+          <span class="archive-sub" id="archive-sub">Color-ranked archive</span>
+        </div>
+        <div class="archive-count" id="archive-count"><b>6</b> / 34</div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Archive controls">
+    <div class="dock-group dock-scope" role="group" aria-label="Scope mode">
+      <button type="button" class="active" data-scope-mode="wheel" aria-label="Vectorscope wheel">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2"/></svg>
+        <span class="dock-label">Wheel</span>
+      </button>
+      <button type="button" data-scope-mode="parade" aria-label="RGB parade waveform">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 11.5v-5M5.2 11.5V4.5M8 11.5v-6M10.8 11.5V5.5M13.5 11.5v-4"/></svg>
+        <span class="dock-label">Parade</span>
+      </button>
+    </div>
+    <i class="dock-sep" aria-hidden="true"></i>
+    <div class="dock-group" role="group" aria-label="Category filter">
+      <button type="button" class="active" data-cat="all">All</button>
+      <button type="button" data-cat="photo">Photo</button>
+      <button type="button" data-cat="video">Video</button>
+      <button type="button" data-cat="creative">Creative</button>
+    </div>
+    <i class="dock-sep" aria-hidden="true"></i>
+    <div class="dock-group dock-mono" role="group" aria-label="Visible frame count">
+      <button type="button" class="active" data-limit="6">6</button>
+      <button type="button" data-limit="12">12</button>
+      <button type="button" data-limit="all">All</button>
+    </div>
+  </nav>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-shell">
+      <div class="lb-stage">
+        <img id="lb-img" src="" alt="">
+      </div>
+      <div class="lb-side">
+        <div class="lb-kicker">
+          <span id="lb-section">Photography</span>
+          <span class="lb-score"><i class="badge-dot" id="lb-dot"></i><span id="lb-match">--% match</span></span>
+        </div>
+        <h2 id="lb-title"></h2>
+        <p class="lb-desc" id="lb-desc"></p>
+        <div class="lb-meta" id="lb-meta"></div>
+
+        <div>
+          <div class="lb-block-label">
+            <span>Sampled Palette</span>
+            <span>Click to copy</span>
+          </div>
+          <div class="lb-swatches" id="lb-swatches"></div>
+        </div>
+
+        <div class="lb-hist-box">
+          <div class="lb-block-label" style="margin-bottom:0.35rem;">
+            <span>RGB / Luminance Histogram</span>
+            <span>IRE</span>
+          </div>
+          <canvas id="lb-hist" width="360" height="120"></canvas>
+          <div class="lb-hist-axis">
+            <span>0</span>
+            <span>25</span>
+            <span>50</span>
+            <span>75</span>
+            <span>100</span>
+          </div>
+        </div>
+
+        <div class="lb-actions">
+          <button type="button" id="lb-prev" aria-label="Previous frame">&larr; Prev</button>
+          <button type="button" id="lb-next" aria-label="Next frame">Next &rarr;</button>
+          <a id="lb-orig" href="#" target="_blank" rel="noopener noreferrer">Open original &nearr;</a>
+          <button type="button" class="primary" id="lb-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="info-card">
+      <h2 id="info-title">Media &amp; Photography</h2>
+      <p>Frames, clips, and edits shot by Sharvin Tejasvi. Every image is sampled onto the colour wheel on the left so you can explore the archive by hue and saturation.</p>
+      <button type="button" id="info-close">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/Flip.min.js"></script>
+  <script>
+    (() => {
+      if (window.gsap && window.Flip) {
+        gsap.registerPlugin(Flip);
+      }
+
+      // Exact verified 34-file archive across photo (10) + video (9) + creative (15)
+      const VERIFIED_THUMBS = new Set([
+        // photo (10)
+        'christmas-market-photos', 'slieve-gullion-cars', 'cu-hike', 'ajay-and-gunjan',
+        'jp-morgan-x-dkit', 'student-training-and-mental-health-fair', 'dkit10k',
+        'much-grange-open-day', 'russells-saloon-event', 'belfast-barber-conference',
+        // video (9)
+        'fund-our-future', 'breakfast-club', 'russell-s-saloon-halloween', 'grief',
+        'canopy-ig-video', 'kayzee-moon', 'oneword-muchgrange',
+        'tt-7688785373496970518', 'tt-7689213611679567126',
+        // creative (15)
+        'creative-C6RGxBroJ7Q', 'creative-C5gN_f3Ic1X', 'creative-C5TFXY8oQWS',
+        'creative-C4vhYPzI90R', 'creative-C4lN4PvItCU', 'creative-CteFPLbJkn1',
+        'creative-C5qoX3ro17z', 'creative-C8E35KgIdot', 'creative-C8PbwdkIpWc',
+        'creative-C9YCibco3Xz', 'creative-C9z1b4DoIrj', 'creative-C_qlkgEIG26',
+        'adi-sony-wedding', 'yearbook-2024', 'yearbook-2025'
+      ]);
+
+      const SECTION_LABELS = {
+        photo: 'Photography',
+        video: 'Video',
+        creative: 'Creative work'
+      };
+      const CAT_SHORT = {
+        photo: 'Photo',
+        video: 'Video',
+        creative: 'Creative'
+      };
+
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+      ));
+
+      const sectionMap = new Map(
+        (typeof S !== 'undefined' ? S : []).map(([id, , items]) => [id, items || []])
+      );
+      const thumbDims = (typeof THUMB_WH !== 'undefined' && THUMB_WH) ? THUMB_WH : {};
+
+      const frames = [];
+      ['photo', 'video', 'creative'].forEach(cat => {
+        (sectionMap.get(cat) || []).forEach(item => {
+          if (!item || !item[5] || !VERIFIED_THUMBS.has(item[5])) return;
+          const key = item[5];
+          const dims = thumbDims[key] || [4, 5];
+          const w = dims[0], h = dims[1];
+          const ratio = w / h;
+          frames.push({
+            id: item[0] || key,
+            key,
+            cat,
+            sectionLabel: SECTION_LABELS[cat],
+            title: item[1] || 'Untitled',
+            desc: item[2] || '',
+            url: item[4] || '#',
+            via: item[6] || '',
+            thumb: `thumbs/${key}.jpg`,
+            w,
+            h,
+            ratio,
+            isWide: ratio > 1.25,
+            hsl: [25, 5, 50],
+            palette: ['#232220', '#484644', '#757270', '#a29e9a', '#d6d4ce'],
+            paletteTones: [],
+            dots: [],
+            hist: null,
+            parade: null,
+            sampled: false,
+            score: 0,
+            el: null,
+            matchEl: null,
+            swatchesEl: null
+          });
+        });
+      });
+
+      // DOM refs
+      const grid = document.getElementById('grid');
+      const scopeCanvas = document.getElementById('scope');
+      const scopeCtx = scopeCanvas.getContext('2d');
+      const scopeWrap = document.getElementById('scope-wrap');
+      const reticle = document.getElementById('reticle');
+      const panelWheel = document.getElementById('panel-wheel');
+      const panelParade = document.getElementById('panel-parade');
+      const paradeCanvas = document.getElementById('parade-canvas');
+      const paradeCtx = paradeCanvas.getContext('2d');
+      const paradeTitle = document.getElementById('parade-title');
+      const paradeFoot = document.getElementById('parade-foot');
+
+      const hueEl = document.getElementById('hue-val');
+      const satEl = document.getElementById('sat-val');
+      const cctEl = document.getElementById('cct-val');
+      const hexInput = document.getElementById('hex-input');
+      const brandMatchEl = document.getElementById('brand-match');
+      const brandSwatch = document.getElementById('brand-swatch');
+      const hexFeedback = document.getElementById('hex-feedback');
+      const matchBtn = document.getElementById('match-btn');
+      const archiveCount = document.getElementById('archive-count');
+      const archiveSub = document.getElementById('archive-sub');
+      const toastEl = document.getElementById('toast');
+
+      // State
+      let activeH = 25;
+      let activeS = 5;
+      let activeCat = 'all';
+      let activeLimit = 6; // Default strictly 6 matching frames visible
+      let scopeMode = 'wheel'; // 'wheel' | 'parade'
+      let waveMode = 'parade'; // 'parade' | 'luma'
+      let hoveredFrameId = null;
+      let committedFrameId = null;
+      let hoverPreviewFrame = null;
+      let hoverPreviewAlpha = 0;
+      let hoverPreviewPhase = 0;
+      let commitConstFrame = null;
+      let commitConstAlpha = 0;
+      let scopeAnimRaf = 0;
+      let scopeLastTs = 0;
+      let visibleFrames = [];
+      let lastOrderKey = '';
+      let dragging = false;
+      let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let toastTimer = 0;
+
+      if (window.gsap) {
+        gsap.matchMedia().add('(prefers-reduced-motion: reduce)', () => {
+          reducedMotion = true;
+          return () => { reducedMotion = false; };
+        });
+      }
+
+      // Color math helpers
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      const rgbToHsl = (r, g, b) => {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+          }
+          h *= 60;
+        }
+        return [h, s * 100, l * 100];
+      };
+
+      const hslToRgb = (h, s, l) => {
+        h = ((h % 360) + 360) % 360;
+        s = clamp(s, 0, 100) / 100;
+        l = clamp(l, 0, 100) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [c, x, 0];
+        else if (h < 120) [r, g, b] = [x, c, 0];
+        else if (h < 180) [r, g, b] = [0, c, x];
+        else if (h < 240) [r, g, b] = [0, x, c];
+        else if (h < 300) [r, g, b] = [x, 0, c];
+        else [r, g, b] = [c, 0, x];
+        return [
+          Math.round((r + m) * 255),
+          Math.round((g + m) * 255),
+          Math.round((b + m) * 255)
+        ];
+      };
+
+      const toHex = (r, g, b) =>
+        '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+
+      const hexToRgb = raw => {
+        let clean = raw.replace('#', '').trim();
+        if (/^[0-9a-f]{3}$/i.test(clean)) {
+          clean = clean.split('').map(c => c + c).join('');
+        }
+        if (!/^[0-9a-f]{6}$/i.test(clean)) return null;
+        return {
+          rgb: [parseInt(clean.slice(0, 2), 16), parseInt(clean.slice(2, 4), 16), parseInt(clean.slice(4, 6), 16)],
+          hex: '#' + clean.toLowerCase()
+        };
+      };
+
+      // Approximate CCT (Kelvin warmth) via McCamy's cubic approximation blended toward D65 white balance
+      const rgbToKelvin = (r, g, b) => {
+        const srgbToLin = v => {
+          v /= 255;
+          return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        const lr = srgbToLin(r) * 0.68 + 0.32;
+        const lg = srgbToLin(g) * 0.68 + 0.32;
+        const lb = srgbToLin(b) * 0.68 + 0.32;
+        const X = 0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb;
+        const Y = 0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb;
+        const Z = 0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb;
+        const sum = X + Y + Z;
+        if (!sum) return 6500;
+        const x = X / sum;
+        const y = Y / sum;
+        const denom = 0.1858 - y;
+        if (Math.abs(denom) < 0.01) return 6500;
+        const n = (x - 0.3320) / denom;
+        const cct = 449 * n * n * n + 3525 * n * n + 6823.3 * n + 5520.33;
+        return Math.round(clamp(cct, 2200, 12000) / 50) * 50;
+      };
+
+      // Exact wheel geometry aligned to HSL hue angles:
+      // R (0°) at -120° (11 o'clock, classic DaVinci vectorscope orientation)
+      const hueToAngle = h => (h - 120) * Math.PI / 180;
+      const hslToWheelXY = (h, s, cx, cy, radius) => {
+        const rad = hueToAngle(h);
+        const dist = clamp(s, 0, 100) / 100 * radius;
+        return [cx + Math.cos(rad) * dist, cy + Math.sin(rad) * dist];
+      };
+
+      // Continuous vectorscope distance (seam-free across 359° <-> 0°, naturally handles neutrals)
+      const colorMatch = (frame, targetH, targetS) => {
+        const rA = targetH * Math.PI / 180;
+        const rB = frame.hsl[0] * Math.PI / 180;
+        const xA = targetS * Math.cos(rA);
+        const yA = targetS * Math.sin(rA);
+        const xB = frame.hsl[1] * Math.cos(rB);
+        const yB = frame.hsl[1] * Math.sin(rB);
+        const dist = Math.hypot(xA - xB, yA - yB);
+        const score = Math.round(clamp(100 - dist * 1.18, 12, 99));
+        return { dist, score };
+      };
+
+      const showToast = msg => {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      };
+
+      const copyText = async text => {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Copied ${text.toUpperCase()}`);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast(`Copied ${text.toUpperCase()}`); } catch {}
+          document.body.removeChild(ta);
+        }
+      };
+
+      // High-DPI canvas helper
+      const fitCanvas = (canvas, cssW, cssH) => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = Math.max(1, Math.round(cssW * dpr));
+        const h = Math.max(1, Math.round(cssH * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w: cssW, h: cssH };
+      };
+
+      // Draw crisp DaVinci-style high-DPI Vectorscope with tether lines & highlighted top dots
+      const drawScope = () => {
+        const rect = scopeWrap.getBoundingClientRect();
+        const size = Math.max(240, rect.width || 408);
+        const { ctx, w, h } = fitCanvas(scopeCanvas, size, size);
+        const cx = w / 2, cy = h / 2, R = w * 0.455;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Deep obsidian circular scope face
+        const bgGrad = ctx.createRadialGradient(cx, cy, R * 0.05, cx, cy, R * 1.04);
+        bgGrad.addColorStop(0, '#191917');
+        bgGrad.addColorStop(0.72, '#131311');
+        bgGrad.addColorStop(1, '#0d0d0b');
+        ctx.fillStyle = bgGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 1.04, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle chromatic ring around outer edge so hue direction is unmistakable
+        ctx.save();
+        ctx.lineWidth = 2.5;
+        for (let deg = 0; deg < 360; deg += 3) {
+          const a0 = hueToAngle(deg - 0.5);
+          const a1 = hueToAngle(deg + 3.5);
+          ctx.strokeStyle = `hsla(${deg}, 62%, 52%, 0.24)`;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 1.015, a0, a1);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Concentric saturation graticules
+        ctx.strokeStyle = 'rgba(236, 235, 230, 0.08)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75, 1].forEach((k, i) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * k, 0, Math.PI * 2);
+          ctx.strokeStyle = i === 3 ? 'rgba(236, 235, 230, 0.16)' : 'rgba(236, 235, 230, 0.075)';
+          ctx.stroke();
+        });
+
+        // Subtle degree ticks around outer ring
+        for (let deg = 0; deg < 360; deg += 10) {
+          const a = hueToAngle(deg);
+          const major = deg % 30 === 0;
+          const r0 = R * (major ? 0.945 : 0.975);
+          ctx.strokeStyle = major ? 'rgba(236, 235, 230, 0.2)' : 'rgba(236, 235, 230, 0.08)';
+          ctx.lineWidth = major ? 1.1 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+          ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+          ctx.stroke();
+        }
+
+        // Crosshair axes aligned through center
+        ctx.strokeStyle = 'rgba(236, 235, 230, 0.065)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy);
+        ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R);
+        ctx.stroke();
+
+        // Skin-tone I-line (between Red 0° and Yellow 60°, ~26°)
+        const skinRad = hueToAngle(26);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(238, 178, 134, 0.34)';
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(skinRad) * R * 0.96, cy + Math.sin(skinRad) * R * 0.96);
+        ctx.stroke();
+        ctx.restore();
+        ctx.font = '500 9px "Geist Mono", monospace';
+        ctx.fillStyle = 'rgba(238, 178, 134, 0.56)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SKIN', cx + Math.cos(skinRad) * (R * 0.62) + 12, cy + Math.sin(skinRad) * (R * 0.62) - 4);
+
+        // Accurate HSL primary/secondary target boxes (exact match to hueToAngle!)
+        const targets = [
+          ['R', 0, '#ff695d'],
+          ['YL', 60, '#f2cf5b'],
+          ['G', 120, '#5be087'],
+          ['CY', 180, '#5be0e8'],
+          ['B', 240, '#69a7ff'],
+          ['MG', 300, '#ee6be8']
+        ];
+        ctx.font = '500 10px "Geist Mono", monospace';
+        targets.forEach(([txt, hue, tint]) => {
+          const rad = hueToAngle(hue);
+          const bx = cx + Math.cos(rad) * (R * 0.78);
+          const by = cy + Math.sin(rad) * (R * 0.78);
+          // Radial spoke
+          ctx.strokeStyle = 'rgba(236, 235, 230, 0.055)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(rad) * R, cy + Math.sin(rad) * R);
+          ctx.stroke();
+          // Tiny calibration target box
+          ctx.strokeStyle = 'rgba(236, 235, 230, 0.24)';
+          ctx.strokeRect(bx - 6, by - 6, 12, 12);
+          ctx.strokeStyle = tint;
+          ctx.globalAlpha = 0.5;
+          ctx.strokeRect(bx - 4, by - 4, 8, 8);
+          ctx.globalAlpha = 1;
+          // Label outside box
+          ctx.fillStyle = 'rgba(236, 235, 230, 0.58)';
+          ctx.fillText(txt, cx + Math.cos(rad) * (R * 0.89), cy + Math.sin(rad) * (R * 0.89));
+        });
+
+        // Sampled pixel scatter cloud across archive (dimmed if filtered out)
+        for (const f of frames) {
+          if (!f.sampled) continue;
+          const inCat = activeCat === 'all' || f.cat === activeCat;
+          ctx.globalAlpha = inCat ? 0.52 : 0.1;
+          for (const d of f.dots) {
+            const [px, py] = hslToWheelXY(d.h, d.s, cx, cy, R * 0.92);
+            ctx.fillStyle = d.c;
+            ctx.fillRect(px - 0.8, py - 0.8, 1.8, 1.8);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        // Reticle position & subtle active crosshair lines
+        const [rx, ry] = hslToWheelXY(activeH, activeS, cx, cy, R * 0.92);
+        const [pr, pg, pb] = hslToRgb(activeH, activeS, 58);
+
+        const hAlpha = hoverPreviewAlpha;
+        const cAlpha = commitConstAlpha;
+        const tetherDim = 1 - Math.max(hAlpha * 0.34, cAlpha * 0.56);
+
+        // Soft glowing tether lines connecting reticle to top matched frames (max 6)
+        const tetherList = visibleFrames.slice(0, 6);
+        tetherList.forEach((f, idx) => {
+          if (!f.sampled) return;
+          if (f.id === hoveredFrameId && hAlpha > 0.05 && f.id !== committedFrameId) return;
+          if (f.id === committedFrameId && cAlpha > 0.05) return;
+          const [fx, fy] = hslToWheelXY(f.hsl[0], f.hsl[1], cx, cy, R * 0.92);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(fx, fy);
+          ctx.strokeStyle = `rgba(${pr}, ${pg}, ${pb}, ${((idx === 0 ? 0.6 : 0.32) * tetherDim).toFixed(3)})`;
+          ctx.lineWidth = idx === 0 ? 1.2 : 0.8;
+          ctx.stroke();
+        });
+
+        // Subtle reticle crosshair clipped to circle
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(rx - 22, ry); ctx.lineTo(rx - 9, ry);
+        ctx.moveTo(rx + 9, ry); ctx.lineTo(rx + 22, ry);
+        ctx.moveTo(rx, ry - 22); ctx.lineTo(rx, ry - 9);
+        ctx.moveTo(rx, ry + 9); ctx.lineTo(rx, ry + 22);
+        ctx.stroke();
+        ctx.restore();
+
+        // Highlighted frame dots on top of scatter cloud
+        tetherList.forEach((f, idx) => {
+          if (!f.sampled) return;
+          if (f.id === committedFrameId && cAlpha > 0.2) return;
+          const [fx, fy] = hslToWheelXY(f.hsl[0], f.hsl[1], cx, cy, R * 0.92);
+          const [fr, fg, fb] = hslToRgb(f.hsl[0], f.hsl[1], 56);
+          const isPreviewed = f.id === hoveredFrameId && f.id !== committedFrameId && hAlpha > 0.05;
+          const dotR = isPreviewed ? 4.4 : (idx === 0 ? 4.5 : 3.5);
+          const dotFade = 1 - cAlpha * 0.42;
+
+          // Soft halo
+          ctx.save();
+          ctx.globalAlpha = dotFade;
+          ctx.beginPath();
+          ctx.arc(fx, fy, dotR + (isPreviewed ? 4 : 3.2), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${fr}, ${fg}, ${fb}, ${isPreviewed ? 0.24 : 0.26})`;
+          ctx.fill();
+
+          // Core dot
+          ctx.beginPath();
+          ctx.arc(fx, fy, dotR, 0, Math.PI * 2);
+          ctx.fillStyle = f.palette[2] || `rgb(${fr}, ${fg}, ${fb})`;
+          ctx.fill();
+          ctx.strokeStyle = isPreviewed ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.78)';
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Layer A — Hover Preview (soft dashed preview ring + ephemeral outer-pulse scatter dots fanning gently out from reticle)
+        if (hoverPreviewFrame && hoverPreviewFrame.sampled && hAlpha > 0.01) {
+          const pf = hoverPreviewFrame;
+          const [fx, fy] = hslToWheelXY(pf.hsl[0], pf.hsl[1], cx, cy, R * 0.92);
+          const [fr, fg, fb] = hslToRgb(pf.hsl[0], pf.hsl[1], 60);
+          const ease = 1 - Math.pow(1 - clamp(hoverPreviewPhase, 0, 1), 3);
+          const fan = 0.22 + 0.78 * ease;
+
+          ctx.save();
+
+          // Ephemeral outer-pulse ring expanding gently around the reticle
+          const pulseR = 15 + 24 * ease;
+          ctx.beginPath();
+          ctx.arc(rx, ry, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${fr}, ${fg}, ${fb}, ${(0.34 * (1 - 0.52 * ease) * hAlpha).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 4]);
+          ctx.stroke();
+
+          // Soft dashed preview hairline linking reticle to hovered frame mean
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(fx, fy);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.44 * hAlpha).toFixed(3)})`;
+          ctx.lineWidth = 0.95;
+          ctx.setLineDash([2.5, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Ephemeral outer-pulse scatter dots fanning gently out from the reticle
+          if (pf.dots && pf.dots.length) {
+            const maxPreviewDots = 16;
+            const step = Math.max(1, Math.floor(pf.dots.length / maxPreviewDots));
+            let drawn = 0;
+            for (let i = 0; i < pf.dots.length && drawn < maxPreviewDots; i += step, drawn++) {
+              const d = pf.dots[i];
+              const [tx, ty] = hslToWheelXY(d.h, d.s, cx, cy, R * 0.92);
+              const px = rx + (tx - rx) * fan;
+              const py = ry + (ty - ry) * fan;
+              const dotAlpha = 0.7 * hAlpha * (0.42 + 0.58 * ease);
+              ctx.globalAlpha = dotAlpha;
+              ctx.beginPath();
+              ctx.arc(px, py, 1.45 + 0.55 * (1 - ease), 0, Math.PI * 2);
+              ctx.fillStyle = d.c;
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          // Soft dashed preview ring encircling hovered frame chroma mean
+          ctx.beginPath();
+          ctx.arc(fx, fy, 11 + 4.5 * ease, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.62 * hAlpha).toFixed(3)})`;
+          ctx.lineWidth = 1.05;
+          ctx.setLineDash([3, 3.5]);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // Layer B — Committed / Locked Optical Constellation (5 dominant extracted tones linked to reticle with razor-fine hairlines)
+        if (commitConstFrame && commitConstFrame.sampled && cAlpha > 0.01) {
+          const cf = commitConstFrame;
+          const [fx, fy] = hslToWheelXY(cf.hsl[0], cf.hsl[1], cx, cy, R * 0.92);
+          const tones = (cf.paletteTones && cf.paletteTones.length === 5)
+            ? cf.paletteTones
+            : [];
+
+          const placed = [];
+          const toneNodes = tones.map((t, idx) => {
+            let [tx, ty] = hslToWheelXY(t.h, t.s, cx, cy, R * 0.92);
+            for (const p of placed) {
+              if (Math.hypot(tx - p.x, ty - p.y) < 5) {
+                const ang = idx * 2.39996 + hueToAngle(t.h);
+                tx += Math.cos(ang) * 5.8;
+                ty += Math.sin(ang) * 5.8;
+              }
+            }
+            placed.push({ x: tx, y: ty });
+            return { ...t, x: tx, y: ty, idx };
+          });
+
+          ctx.save();
+          ctx.setLineDash([]);
+
+          // Razor-fine solid hairlines linking reticle to each of the 5 dominant tones
+          toneNodes.forEach(n => {
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(n.x, n.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.34 * cAlpha).toFixed(3)})`;
+            ctx.lineWidth = 0.72;
+            ctx.stroke();
+          });
+
+          // Delicate luminance-ordered tonal spine connecting the 5 constellation tones
+          if (toneNodes.length > 1) {
+            ctx.beginPath();
+            toneNodes.forEach((n, i) => {
+              if (i === 0) ctx.moveTo(n.x, n.y);
+              else ctx.lineTo(n.x, n.y);
+            });
+            ctx.strokeStyle = `rgba(236, 235, 230, ${(0.28 * cAlpha).toFixed(3)})`;
+            ctx.lineWidth = 0.65;
+            ctx.stroke();
+          }
+
+          // Precision locked anchor ring at frame chromatic mean with micro cardinal ticks
+          const lockR = 9.5;
+          ctx.beginPath();
+          ctx.arc(fx, fy, lockR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.76 * cAlpha).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          [0, Math.PI / 2, Math.PI, Math.PI * 1.5].forEach(ang => {
+            ctx.beginPath();
+            ctx.moveTo(fx + Math.cos(ang) * (lockR - 1.5), fy + Math.sin(ang) * (lockR - 1.5));
+            ctx.lineTo(fx + Math.cos(ang) * (lockR + 3), fy + Math.sin(ang) * (lockR + 3));
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.68 * cAlpha).toFixed(3)})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          });
+
+          // Solid tone nodes representing the photo's 5 dominant extracted colors
+          toneNodes.forEach(n => {
+            const nodeR = n.idx === 2 ? 4.2 : 3.4;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, nodeR + 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${n.r}, ${n.g}, ${n.b}, ${(0.22 * cAlpha).toFixed(3)})`;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, nodeR, 0, Math.PI * 2);
+            ctx.fillStyle = n.hex;
+            ctx.globalAlpha = cAlpha;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.9 * cAlpha).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+
+          ctx.restore();
+        }
+      };
+
+      // Draw live sampled RGB Parade / Luma Waveform of matched frames
+      const drawParade = () => {
+        const box = paradeCanvas.parentElement;
+        const rect = box.getBoundingClientRect();
+        const cw = Math.max(200, rect.width || 360);
+        const ch = Math.max(180, rect.height || 300);
+        const { ctx, w, h } = fitCanvas(paradeCanvas, cw, ch);
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#0d0d0b';
+        ctx.fillRect(0, 0, w, h);
+
+        const padX = 14, padY = 14;
+        const plotW = w - padX * 2;
+        const plotH = h - padY * 2;
+
+        // Horizontal IRE graticule lines (0, 25, 50, 75, 100)
+        ctx.font = '400 8.5px "Geist Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        [0, 25, 50, 75, 100].forEach(ire => {
+          const y = padY + plotH * (1 - ire / 100);
+          ctx.strokeStyle = ire === 50 ? 'rgba(236,235,230,0.14)' : 'rgba(236,235,230,0.07)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padX, y);
+          ctx.lineTo(w - padX, y);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(236,235,230,0.28)';
+          ctx.fillText(String(ire), padX + 2, y - 2);
+        });
+
+        const sampledShown = visibleFrames.filter(f => f.parade);
+        if (!sampledShown.length) return;
+
+        const bins = 40;
+        const rows = 40;
+
+        if (waveMode === 'parade') {
+          // Dividers between R / G / B columns
+          const colGap = 10;
+          const colW = (plotW - colGap * 2) / 3;
+          ctx.strokeStyle = 'rgba(236,235,230,0.08)';
+          [1, 2].forEach(i => {
+            const x = padX + colW * i + colGap * (i - 0.5);
+            ctx.beginPath();
+            ctx.moveTo(x, padY);
+            ctx.lineTo(x, h - padY);
+            ctx.stroke();
+          });
+
+          const channels = [
+            { idx: 0, color: '255, 86, 74' },
+            { idx: 1, color: '64, 224, 130' },
+            { idx: 2, color: '88, 166, 255' }
+          ];
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          channels.forEach((chInfo, cIdx) => {
+            const gridAcc = new Float32Array(bins * rows);
+            let maxV = 1;
+            sampledShown.forEach(f => {
+              const src = f.parade[chInfo.idx];
+              for (let i = 0; i < gridAcc.length; i++) {
+                const v = gridAcc[i] + src[i];
+                gridAcc[i] = v;
+                if (v > maxV) maxV = v;
+              }
+            });
+            const startX = padX + cIdx * (colW + colGap);
+            const cellW = colW / bins;
+            const cellH = plotH / rows;
+            for (let x = 0; x < bins; x++) {
+              for (let y = 0; y < rows; y++) {
+                const val = gridAcc[y * bins + x];
+                if (!val) continue;
+                const alpha = Math.min(0.92, Math.pow(val / maxV, 0.55) * 0.92);
+                ctx.fillStyle = `rgba(${chInfo.color}, ${alpha.toFixed(3)})`;
+                ctx.fillRect(
+                  startX + x * cellW,
+                  padY + (rows - 1 - y) * cellH,
+                  Math.max(1.2, cellW + 0.3),
+                  Math.max(1.2, cellH + 0.3)
+                );
+              }
+            }
+          });
+          ctx.restore();
+        } else {
+          // Combined Luma (Y) waveform across full width
+          const gridAcc = new Float32Array(bins * rows);
+          let maxV = 1;
+          sampledShown.forEach(f => {
+            const src = f.parade[3];
+            for (let i = 0; i < gridAcc.length; i++) {
+              const v = gridAcc[i] + src[i];
+              gridAcc[i] = v;
+              if (v > maxV) maxV = v;
+            }
+          });
+          const cellW = plotW / bins;
+          const cellH = plotH / rows;
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          for (let x = 0; x < bins; x++) {
+            for (let y = 0; y < rows; y++) {
+              const val = gridAcc[y * bins + x];
+              if (!val) continue;
+              const alpha = Math.min(0.95, Math.pow(val / maxV, 0.55) * 0.95);
+              ctx.fillStyle = `rgba(236, 235, 224, ${alpha.toFixed(3)})`;
+              ctx.fillRect(
+                padX + x * cellW,
+                padY + (rows - 1 - y) * cellH,
+                Math.max(1.8, cellW + 0.4),
+                Math.max(1.4, cellH + 0.3)
+              );
+            }
+          }
+          ctx.restore();
+        }
+      };
+
+      // Draw live RGB + Luminance histogram inside lightbox
+      const drawHistogram = frame => {
+        const canvas = document.getElementById('lb-hist');
+        if (!canvas || !frame.hist) return;
+        const rect = canvas.getBoundingClientRect();
+        const cw = Math.max(240, rect.width || 300);
+        const ch = Math.max(76, rect.height || 92);
+        const { ctx, w, h } = fitCanvas(canvas, cw, ch);
+
+        ctx.clearRect(0, 0, w, h);
+        const bins = 64;
+        const { r, g, b, l } = frame.hist;
+        const maxPeak = Math.max(
+          1,
+          ...r, ...g, ...b, ...l
+        );
+
+        // Subtle gridlines
+        ctx.strokeStyle = 'rgba(236,235,230,0.06)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(k => {
+          ctx.beginPath();
+          ctx.moveTo(w * k, 0); ctx.lineTo(w * k, h);
+          ctx.stroke();
+        });
+
+        const drawCurve = (arr, fill, stroke, lw = 1) => {
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let i = 0; i < bins; i++) {
+            const x = (i / (bins - 1)) * w;
+            const y = h - (Math.pow(arr[i] / maxPeak, 0.78) * (h - 6));
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        };
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        drawCurve(r, 'rgba(255, 78, 66, 0.34)', 'rgba(255, 110, 96, 0.65)', 1);
+        drawCurve(g, 'rgba(60, 224, 128, 0.3)', 'rgba(84, 228, 146, 0.6)', 1);
+        drawCurve(b, 'rgba(78, 158, 255, 0.34)', 'rgba(104, 176, 255, 0.65)', 1);
+        ctx.restore();
+
+        // Crisp luminance outline
+        ctx.beginPath();
+        for (let i = 0; i < bins; i++) {
+          const x = (i / (bins - 1)) * w;
+          const y = h - (Math.pow(l[i] / maxPeak, 0.78) * (h - 6));
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(236, 235, 230, 0.88)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      };
+
+      // Accurate image sampling:
+      // 1) Circular Hue Mean (Math.atan2(sinSum, cosSum)) weighted by saturation!
+      // 2) Clean 5-swatch palette averaged around luminance quantiles
+      // 3) 64-bin RGB + Luma histogram for lightbox
+      // 4) 40x40 Parade & Luma waveform density buffers
+      const sampleImage = (img, frame) => {
+        const sw = 48, sh = 40;
+        const c = document.createElement('canvas');
+        c.width = sw; c.height = sh;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0, sw, sh);
+        const data = g.getImageData(0, 0, sw, sh).data;
+
+        let sinSum = 0, cosSum = 0, sumS = 0, sumL = 0, wHue = 0, count = 0;
+        const pixels = [];
+        const dots = [];
+
+        const histBins = 64;
+        const hR = new Uint32Array(histBins);
+        const hG = new Uint32Array(histBins);
+        const hB = new Uint32Array(histBins);
+        const hL = new Uint32Array(histBins);
+
+        const pBins = 40;
+        const pR = new Uint16Array(pBins * pBins);
+        const pG = new Uint16Array(pBins * pBins);
+        const pB = new Uint16Array(pBins * pBins);
+        const pY = new Uint16Array(pBins * pBins);
+
+        for (let y = 0; y < sh; y++) {
+          for (let x = 0; x < sw; x++) {
+            const i = (y * sw + x) * 4;
+            const r = data[i], gr = data[i + 1], b = data[i + 2];
+            const [h, s, l] = rgbToHsl(r, gr, b);
+            const lum = 0.2126 * r + 0.7152 * gr + 0.0722 * b;
+
+            // Circular hue mean weighted by chroma (neutral shadows don't drown hue, reds wrap cleanly!)
+            const weight = (s / 100) * (1 - Math.abs(l - 50) / 55) + 0.03;
+            const rad = h * Math.PI / 180;
+            sinSum += Math.sin(rad) * weight;
+            cosSum += Math.cos(rad) * weight;
+            wHue += weight;
+            sumS += s;
+            sumL += l;
+            count++;
+
+            pixels.push({ r, g: gr, b, lum });
+
+            // Distribute crisp vectorscope scatter dots
+            if (((x * 7 + y * 13) % 23) === 0) {
+              dots.push({ h, s, c: `rgb(${r},${gr},${b})` });
+            }
+
+            // Histogram bins
+            hR[Math.min(histBins - 1, (r * histBins) >> 8)]++;
+            hG[Math.min(histBins - 1, (gr * histBins) >> 8)]++;
+            hB[Math.min(histBins - 1, (b * histBins) >> 8)]++;
+            hL[Math.min(histBins - 1, (lum * histBins) >> 8)]++;
+
+            // Parade density maps
+            const px = Math.min(pBins - 1, Math.floor((x / sw) * pBins));
+            pR[Math.min(pBins - 1, (r * pBins) >> 8) * pBins + px]++;
+            pG[Math.min(pBins - 1, (gr * pBins) >> 8) * pBins + px]++;
+            pB[Math.min(pBins - 1, (b * pBins) >> 8) * pBins + px]++;
+            pY[Math.min(pBins - 1, (lum * pBins) >> 8) * pBins + px]++;
+          }
+        }
+
+        const meanH = ((Math.atan2(sinSum, cosSum) * 180 / Math.PI) + 360) % 360;
+        const meanS = count ? sumS / count : 0;
+        const meanL = count ? sumL / count : 50;
+
+        // Quantile-averaged 5-swatch palette with exact HSL/RGB metadata for constellation plots
+        pixels.sort((a, b) => a.lum - b.lum);
+        const stops = [0.08, 0.28, 0.5, 0.72, 0.91];
+        const halfWin = Math.max(4, Math.floor(pixels.length * 0.025));
+        const picksMeta = stops.map(p => {
+          const mid = Math.floor(p * (pixels.length - 1));
+          const lo = Math.max(0, mid - halfWin);
+          const hi = Math.min(pixels.length - 1, mid + halfWin);
+          let rr = 0, gg = 0, bb = 0, n = 0;
+          for (let k = lo; k <= hi; k++) {
+            rr += pixels[k].r; gg += pixels[k].g; bb += pixels[k].b; n++;
+          }
+          const ar = rr / n, ag = gg / n, ab = bb / n;
+          const [ph, ps, pl] = rgbToHsl(ar, ag, ab);
+          return {
+            hex: toHex(ar, ag, ab),
+            r: Math.round(ar),
+            g: Math.round(ag),
+            b: Math.round(ab),
+            h: ph,
+            s: ps,
+            l: pl
+          };
+        });
+        const picks = picksMeta.map(m => m.hex);
+
+        frame.hsl = [meanH, meanS, meanL];
+        frame.palette = picks;
+        frame.paletteTones = picksMeta;
+        frame.dots = dots;
+        frame.hist = { r: hR, g: hG, b: hB, l: hL };
+        frame.parade = [pR, pG, pB, pY];
+        frame.sampled = true;
+
+        if (frame.swatchesEl) {
+          frame.swatchesEl.innerHTML = picks
+            .map(hex => `<div class="swatch"><span style="background:${hex}"></span><code>${hex}</code></div>`)
+            .join('');
+        }
+      };
+
+      // Smooth hover preview vs committed optical constellation transitions
+      const stepScopeAnim = ts => {
+        scopeAnimRaf = 0;
+        const dt = scopeLastTs ? Math.min(0.05, (ts - scopeLastTs) / 1000) : 0.016;
+        scopeLastTs = ts;
+
+        const targetHover = hoveredFrameId && hoveredFrameId !== committedFrameId ? 1 : 0;
+        const targetCommit = committedFrameId ? 1 : 0;
+
+        if (reducedMotion) {
+          hoverPreviewAlpha = targetHover;
+          hoverPreviewPhase = targetHover;
+          commitConstAlpha = targetCommit;
+        } else {
+          const hoverSpeed = targetHover ? 7.5 : 5.2;
+          hoverPreviewAlpha += (targetHover - hoverPreviewAlpha) * (1 - Math.exp(-hoverSpeed * dt));
+          hoverPreviewPhase = targetHover
+            ? Math.min(1, hoverPreviewPhase + dt * 2.4)
+            : Math.max(0, hoverPreviewPhase - dt * 2.8);
+
+          const commitSpeed = targetCommit ? 8.5 : 4.2;
+          commitConstAlpha += (targetCommit - commitConstAlpha) * (1 - Math.exp(-commitSpeed * dt));
+        }
+
+        if (Math.abs(hoverPreviewAlpha - targetHover) < 0.008) hoverPreviewAlpha = targetHover;
+        if (Math.abs(commitConstAlpha - targetCommit) < 0.008) commitConstAlpha = targetCommit;
+
+        if (hoverPreviewAlpha === 0 && !hoveredFrameId) {
+          hoverPreviewFrame = null;
+          hoverPreviewPhase = 0;
+        }
+        if (commitConstAlpha === 0 && !committedFrameId) {
+          commitConstFrame = null;
+        }
+
+        if (scopeMode === 'wheel') drawScope();
+
+        const stillMoving =
+          hoverPreviewAlpha !== targetHover ||
+          commitConstAlpha !== targetCommit ||
+          (targetHover === 1 && hoverPreviewPhase < 1);
+        if (stillMoving) {
+          scopeAnimRaf = requestAnimationFrame(stepScopeAnim);
+        } else {
+          scopeLastTs = 0;
+        }
+      };
+
+      const ensureScopeAnim = () => {
+        if (reducedMotion) {
+          const targetHover = hoveredFrameId && hoveredFrameId !== committedFrameId ? 1 : 0;
+          const targetCommit = committedFrameId ? 1 : 0;
+          hoverPreviewAlpha = targetHover;
+          hoverPreviewPhase = targetHover;
+          commitConstAlpha = targetCommit;
+          if (!targetHover && !hoveredFrameId) hoverPreviewFrame = null;
+          if (!targetCommit && !committedFrameId) commitConstFrame = null;
+          if (scopeMode === 'wheel') drawScope();
+          return;
+        }
+        if (!scopeAnimRaf) {
+          scopeLastTs = 0;
+          scopeAnimRaf = requestAnimationFrame(stepScopeAnim);
+        }
+      };
+
+      const setHoveredFrame = frame => {
+        hoveredFrameId = frame ? frame.id : null;
+        if (frame && frame.id !== committedFrameId) {
+          hoverPreviewFrame = frame;
+          hoverPreviewPhase = reducedMotion ? 1 : Math.min(hoverPreviewPhase, 0.16);
+        }
+        ensureScopeAnim();
+      };
+
+      const setCommittedFrame = frame => {
+        if (committedFrameId && committedFrameId !== (frame ? frame.id : null)) {
+          const prev = frames.find(item => item.id === committedFrameId);
+          if (prev && prev.el) prev.el.classList.remove('is-committed');
+        }
+        if (frame) {
+          committedFrameId = frame.id;
+          commitConstFrame = frame;
+          if (frame.el) frame.el.classList.add('is-committed');
+          scopeWrap.classList.add('is-locked');
+          if (hoveredFrameId === frame.id) {
+            hoverPreviewAlpha = 0;
+            hoverPreviewPhase = 0;
+          }
+        } else {
+          committedFrameId = null;
+          scopeWrap.classList.remove('is-locked');
+        }
+        ensureScopeAnim();
+      };
+
+      const releaseCommittedFrame = () => {
+        if (!committedFrameId) return;
+        setCommittedFrame(null);
+      };
+
+      // Build all 34 keyed DOM nodes once (zero innerHTML wiping during drag!)
+      frames.forEach(f => {
+        const li = document.createElement('li');
+        li.className = 'frame' + (f.isWide ? ' is-wide' : '');
+        li.dataset.id = f.id;
+        li.dataset.cat = f.cat;
+
+        const ratioLabel = f.w && f.h ? `${(f.w / f.h).toFixed(2)}:1` : '';
+        const bgMarkup = f.isWide
+          ? `<img class="frame-bg" src="${esc(f.thumb)}" alt="" aria-hidden="true" loading="lazy">`
+          : '';
+
+        li.innerHTML = `
+          <button type="button" class="frame-trigger" aria-label="Open ${esc(f.title)} in grading lightbox">
+            ${bgMarkup}
+            <img class="frame-img" src="${esc(f.thumb)}" alt="${esc(f.title)}" loading="lazy">
+            <div class="frame-badges">
+              <span class="badge">${esc(CAT_SHORT[f.cat])}</span>
+              <span class="badge"><i class="badge-dot"></i><span class="match-pct">--%</span></span>
+            </div>
+            <div class="overlay">
+              <div class="frame-title-row">
+                <div class="frame-title">${esc(f.title)}</div>
+                <span class="frame-ratio">${esc(ratioLabel)}</span>
+              </div>
+              <div class="swatches">${f.palette.map(hex => `<div class="swatch"><span style="background:${hex}"></span><code>${hex}</code></div>`).join('')}</div>
+            </div>
+          </button>`;
+
+        const btn = li.querySelector('.frame-trigger');
+        btn.addEventListener('click', () => openLightbox(f, btn));
+        li.addEventListener('pointerenter', () => {
+          li.classList.add('is-scoped');
+          setHoveredFrame(f);
+        });
+        li.addEventListener('pointerleave', () => {
+          li.classList.remove('is-scoped');
+          if (hoveredFrameId === f.id) setHoveredFrame(null);
+        });
+        btn.addEventListener('focus', () => {
+          if (!btn.matches(':focus-visible')) return;
+          li.classList.add('is-scoped');
+          setHoveredFrame(f);
+        });
+        btn.addEventListener('blur', () => {
+          li.classList.remove('is-scoped');
+          if (hoveredFrameId === f.id) setHoveredFrame(null);
+        });
+
+        f.el = li;
+        f.matchEl = li.querySelector('.match-pct');
+        f.swatchesEl = li.querySelector('.swatches');
+        grid.appendChild(li);
+      });
+
+      // Keyed DOM update + smooth GSAP Flip reordering when triggered outside drag
+      const updateGrid = (animateFlip = false) => {
+        const pool = frames.filter(f => activeCat === 'all' || f.cat === activeCat);
+        const scored = pool.map(f => {
+          const { dist, score } = colorMatch(f, activeH, activeS);
+          f.score = score;
+          return { f, dist };
+        });
+        scored.sort((a, b) => a.dist - b.dist);
+
+        const cap = activeLimit === 'all' ? scored.length : activeLimit;
+        const shown = scored.slice(0, cap).map(s => s.f);
+        visibleFrames = shown;
+
+        const orderKey = shown.map(f => f.id).join('|');
+        const orderChanged = orderKey !== lastOrderKey;
+
+        // Always update score badges smoothly in place
+        shown.forEach((f, idx) => {
+          if (f.matchEl) f.matchEl.textContent = `${f.score}%`;
+          f.el.classList.toggle('is-top', idx === 0 && f.sampled);
+        });
+
+        // Update archive count readout
+        const totalInCat = pool.length;
+        archiveCount.innerHTML = `<b>${shown.length}</b> / ${totalInCat}`;
+        archiveSub.textContent = activeCat === 'all'
+          ? 'Color-ranked archive'
+          : `${SECTION_LABELS[activeCat]} · ranked by color`;
+
+        if (orderChanged) {
+          const shouldFlip = animateFlip && !reducedMotion && window.gsap && window.Flip && lastOrderKey !== '';
+          const state = shouldFlip ? Flip.getState(frames.map(f => f.el)) : null;
+
+          const shownSet = new Set(shown);
+          frames.forEach(f => { f.el.hidden = !shownSet.has(f); });
+          // Reorder only visible nodes cleanly without wiping DOM
+          shown.forEach(f => grid.appendChild(f.el));
+          lastOrderKey = orderKey;
+
+          if (shouldFlip && state) {
+            Flip.from(state, {
+              duration: 0.48,
+              ease: 'power3.out',
+              stagger: 0.018,
+              absolute: false,
+              scale: false,
+              onEnter: els => gsap.fromTo(els, { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.34, ease: 'power2.out' }),
+              onLeave: els => gsap.to(els, { autoAlpha: 0, duration: 0.2 })
+            });
+          }
+        }
+
+        if (scopeMode === 'wheel') drawScope();
+        else drawParade();
+      };
+
+      // Update reticle, ambient glow, readouts, and two-way hex input
+      const setColorFilter = (h, s, opts = {}) => {
+        activeH = ((h % 360) + 360) % 360;
+        activeS = clamp(s, 0, 100);
+
+        const parsedOpt = opts.hex ? hexToRgb(opts.hex) : null;
+        const [r, g, b] = parsedOpt ? parsedOpt.rgb : hslToRgb(activeH, activeS, 54);
+        const hex = parsedOpt ? parsedOpt.hex : toHex(r, g, b);
+        const cct = rgbToKelvin(r, g, b);
+
+        // Reticle position synced to exact canvas radius (R = 0.455 * size, dots mapped to R * 0.92)
+        const rad = hueToAngle(activeH);
+        const pct = (activeS / 100) * 41.86;
+        reticle.style.left = `${(50 + Math.cos(rad) * pct).toFixed(2)}%`;
+        reticle.style.top = `${(50 + Math.sin(rad) * pct).toFixed(2)}%`;
+
+        // Update CSS color tokens + ambient darkroom vignette
+        const root = document.documentElement.style;
+        root.setProperty('--pick', hex);
+        root.setProperty('--pick-rgb', `${r}, ${g}, ${b}`);
+        brandSwatch.style.background = hex;
+
+        // Readouts
+        const hRound = Math.round(activeH) % 360;
+        const sRound = Math.round(activeS);
+        hueEl.textContent = String(hRound).padStart(3, '0') + '°';
+        satEl.textContent = String(sRound).padStart(2, '0') + '%';
+        cctEl.textContent = `${cct}K`;
+
+        scopeWrap.setAttribute('aria-valuenow', String(hRound));
+        scopeWrap.setAttribute('aria-valuetext', `Hue ${hRound} degrees, Saturation ${sRound} percent, ${cct} Kelvin`);
+
+        if (!opts.keepInput) {
+          hexInput.value = hex;
+          brandMatchEl.classList.remove('is-invalid');
+          hexFeedback.textContent = '';
+        }
+
+        updateGrid(Boolean(opts.animateFlip));
+      };
+
+      // Scope pointer dragging (smooth, zero flicker)
+      let rafDrag = 0;
+      let pendingPointer = null;
+      const processPointer = e => {
+        const r = scopeWrap.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width * 0.4186);
+        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height * 0.4186);
+        const dist = Math.min(1, Math.hypot(dx, dy));
+        const deg = Math.atan2(dy, dx) * 180 / Math.PI + 120;
+        setColorFilter(deg, dist * 100, { animateFlip: false });
+      };
+
+      scopeWrap.addEventListener('pointerdown', e => {
+        releaseCommittedFrame();
+        dragging = true;
+        scopeWrap.setPointerCapture(e.pointerId);
+        processPointer(e);
+      });
+      scopeWrap.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        pendingPointer = e;
+        if (!rafDrag) {
+          rafDrag = requestAnimationFrame(() => {
+            rafDrag = 0;
+            if (pendingPointer) processPointer(pendingPointer);
+          });
+        }
+      });
+      const endDrag = () => { dragging = false; pendingPointer = null; };
+      scopeWrap.addEventListener('pointerup', endDrag);
+      scopeWrap.addEventListener('pointercancel', endDrag);
+
+      // Keyboard navigation on vectorscope
+      scopeWrap.addEventListener('keydown', e => {
+        const stepH = e.shiftKey ? 15 : 5;
+        const stepS = e.shiftKey ? 15 : 5;
+        let handled = true;
+        if (e.key === 'ArrowRight') setColorFilter(activeH + stepH, activeS, { animateFlip: true });
+        else if (e.key === 'ArrowLeft') setColorFilter(activeH - stepH, activeS, { animateFlip: true });
+        else if (e.key === 'ArrowUp') setColorFilter(activeH, activeS + stepS, { animateFlip: true });
+        else if (e.key === 'ArrowDown') setColorFilter(activeH, activeS - stepS, { animateFlip: true });
+        else handled = false;
+        if (handled) e.preventDefault();
+      });
+
+      // Two-way Hex matcher with graceful inline validation
+      const applyHex = () => {
+        const parsed = hexToRgb(hexInput.value);
+        if (!parsed) {
+          brandMatchEl.classList.add('is-invalid');
+          hexFeedback.textContent = 'Enter a valid 3- or 6-digit hex (e.g. #c47a4a)';
+          return;
+        }
+        brandMatchEl.classList.remove('is-invalid');
+        hexFeedback.textContent = '';
+        const [h, s] = rgbToHsl(parsed.rgb[0], parsed.rgb[1], parsed.rgb[2]);
+        setColorFilter(h, s, { hex: parsed.hex, animateFlip: true });
+      };
+      matchBtn.addEventListener('click', applyHex);
+      hexInput.addEventListener('keydown', e => { if (e.key === 'Enter') applyHex(); });
+      hexInput.addEventListener('input', () => {
+        const cleaned = hexInput.value.trim();
+        if (!cleaned) {
+          brandMatchEl.classList.remove('is-invalid');
+          hexFeedback.textContent = '';
+          return;
+        }
+        const parsed = hexToRgb(cleaned);
+        if (parsed) {
+          brandMatchEl.classList.remove('is-invalid');
+          hexFeedback.textContent = '';
+        }
+      });
+
+      // Scope mode switch (Wheel / Parade) synced across inline toggle & bottom dock
+      const setScopeMode = mode => {
+        scopeMode = mode;
+        document.querySelectorAll('[data-scope-mode]').forEach(b => {
+          const active = b.dataset.scopeMode === mode;
+          b.classList.toggle('active', active);
+          if (b.getAttribute('role') === 'tab') {
+            b.setAttribute('aria-selected', String(active));
+          } else {
+            b.setAttribute('aria-pressed', String(active));
+          }
+        });
+        panelWheel.classList.toggle('is-hidden', mode !== 'wheel');
+        panelWheel.setAttribute('aria-hidden', String(mode !== 'wheel'));
+        panelParade.classList.toggle('is-hidden', mode !== 'parade');
+        panelParade.setAttribute('aria-hidden', String(mode !== 'parade'));
+        if (mode === 'wheel') drawScope();
+        else drawParade();
+      };
+      document.querySelectorAll('[data-scope-mode]').forEach(btn => {
+        btn.addEventListener('click', () => setScopeMode(btn.dataset.scopeMode));
+      });
+
+      // Parade sub-mode (RGB Parade / Luma Waveform)
+      document.querySelectorAll('[data-wave]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          waveMode = btn.dataset.wave;
+          document.querySelectorAll('[data-wave]').forEach(b => b.classList.toggle('active', b === btn));
+          paradeTitle.textContent = waveMode === 'parade' ? 'RGB Parade' : 'Luma Waveform';
+          paradeFoot.classList.toggle('is-luma', waveMode === 'luma');
+          paradeFoot.innerHTML = waveMode === 'parade'
+            ? '<span class="ch-r">R</span><span class="ch-g">G</span><span class="ch-b">B</span>'
+            : '<span>Y · Luminance</span>';
+          drawParade();
+        });
+      });
+
+      // Floating bottom dock: category & limit
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b === btn));
+          updateGrid(true);
+        });
+      });
+
+      document.querySelectorAll('[data-limit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLimit = btn.dataset.limit === 'all' ? 'all' : Number(btn.dataset.limit);
+          document.querySelectorAll('[data-limit]').forEach(b => b.classList.toggle('active', b === btn));
+          updateGrid(true);
+        });
+      });
+
+      // Full-screen Darkroom Grading Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbSection = document.getElementById('lb-section');
+      const lbMatch = document.getElementById('lb-match');
+      const lbDot = document.getElementById('lb-dot');
+      const lbTitle = document.getElementById('lb-title');
+      const lbDesc = document.getElementById('lb-desc');
+      const lbMeta = document.getElementById('lb-meta');
+      const lbSwatches = document.getElementById('lb-swatches');
+      const lbOrig = document.getElementById('lb-orig');
+      const lbClose = document.getElementById('lb-close');
+      let lbIdx = 0;
+      let lbReturnFocus = null;
+
+      const renderLightbox = frame => {
+        const { score } = colorMatch(frame, activeH, activeS);
+        lbImg.src = frame.thumb;
+        lbImg.alt = frame.title;
+        lbSection.textContent = frame.sectionLabel;
+        lbMatch.textContent = frame.sampled ? `${score}% match` : 'Sampling...';
+        lbDot.style.background = frame.palette[2] || 'var(--pick)';
+        lbTitle.textContent = frame.title;
+        lbDesc.textContent = frame.desc;
+        lbMeta.innerHTML = [frame.via, `${frame.w}×${frame.h}`, `${frame.ratio.toFixed(2)}:1`]
+          .filter(Boolean)
+          .map(t => `<span>${esc(t)}</span>`)
+          .join('<span aria-hidden="true">&middot;</span>');
+
+        if (frame.url && frame.url !== '#') {
+          lbOrig.href = frame.url;
+          lbOrig.style.display = 'inline-flex';
+        } else {
+          lbOrig.style.display = 'none';
+        }
+
+        lbSwatches.innerHTML = frame.palette
+          .map(hex => `
+            <button type="button" class="lb-sw-btn" data-hex="${esc(hex)}" aria-label="Copy ${esc(hex)}">
+              <span class="lb-sw-chip" style="background:${esc(hex)}"></span>
+              <span class="lb-sw-hex">${esc(hex)}</span>
+            </button>`)
+          .join('');
+        lbSwatches.querySelectorAll('[data-hex]').forEach(b => {
+          b.addEventListener('click', () => copyText(b.dataset.hex));
+        });
+
+        requestAnimationFrame(() => drawHistogram(frame));
+      };
+
+      const openLightbox = (frame, triggerEl) => {
+        lbReturnFocus = triggerEl || document.activeElement;
+        const list = visibleFrames.length ? visibleFrames : frames;
+        lbIdx = Math.max(0, list.indexOf(frame));
+        setCommittedFrame(frame);
+        renderLightbox(frame);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+        if (window.gsap && !reducedMotion) {
+          gsap.fromTo('.lb-shell', { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.34, ease: 'expo.out' });
+        }
+      };
+
+      const stepLightbox = delta => {
+        const list = visibleFrames.length ? visibleFrames : frames;
+        lbIdx = (lbIdx + delta + list.length) % list.length;
+        setCommittedFrame(list[lbIdx]);
+        renderLightbox(list[lbIdx]);
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        releaseCommittedFrame();
+        if (lbReturnFocus && typeof lbReturnFocus.focus === 'function') lbReturnFocus.focus();
+      };
+
+      // Clicking empty canvas background releases any committed constellation lock smoothly
+      document.addEventListener('pointerdown', e => {
+        if (!committedFrameId) return;
+        const target = e.target;
+        if (
+          target === document.body ||
+          target === grid ||
+          target.classList?.contains('layout') ||
+          target.classList?.contains('archive-col') ||
+          target.classList?.contains('scope-col') ||
+          target.classList?.contains('scope-stage') ||
+          target.classList?.contains('scope-panel') ||
+          target.id === 'ambient-glow'
+        ) {
+          releaseCommittedFrame();
+        }
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      document.getElementById('lb-prev').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lb-next').addEventListener('click', () => stepLightbox(1));
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+      // Info modal with focus restoration
+      const infoModal = document.getElementById('info-modal');
+      const infoBtn = document.getElementById('info-btn');
+      const infoClose = document.getElementById('info-close');
+      const closeInfo = () => {
+        infoModal.classList.remove('open');
+        infoBtn.focus();
+      };
+      infoBtn.addEventListener('click', () => {
+        infoModal.classList.add('open');
+        infoClose.focus();
+      });
+      infoClose.addEventListener('click', closeInfo);
+      infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfo(); });
+
+      document.addEventListener('keydown', e => {
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowRight') stepLightbox(1);
+          else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        } else if (infoModal.classList.contains('open') && e.key === 'Escape') {
+          closeInfo();
+        }
+      });
+
+      // Background-sample all 34 images cleanly
+      let pendingRedraw = false;
+      let sampleSortTimer = 0;
+      frames.forEach(f => {
+        const probe = new Image();
+        probe.onload = () => {
+          try {
+            sampleImage(probe, f);
+            if (!pendingRedraw) {
+              pendingRedraw = true;
+              requestAnimationFrame(() => {
+                pendingRedraw = false;
+                if (scopeMode === 'wheel') drawScope();
+                else drawParade();
+              });
+            }
+            clearTimeout(sampleSortTimer);
+            sampleSortTimer = setTimeout(() => {
+              updateGrid(false);
+              if (lightbox.classList.contains('open')) {
+                const list = visibleFrames.length ? visibleFrames : frames;
+                if (list[lbIdx] === f) renderLightbox(f);
+              }
+            }, 90);
+          } catch {}
+        };
+        probe.src = f.thumb;
+      });
+
+      // Resize handler for crisp DPI canvases
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (scopeMode === 'wheel') drawScope();
+          else drawParade();
+          if (lightbox.classList.contains('open')) {
+            const list = visibleFrames.length ? visibleFrames : frames;
+            if (list[lbIdx]) drawHistogram(list[lbIdx]);
+          }
+        }, 80);
+      });
+
+      // Initialize strictly to default color & 6 frames
+      setColorFilter(25, 5, { hex: '#8f8a93', animateFlip: false });
+
+      if (window.gsap && !reducedMotion) {
+        gsap.from('.scope-col', { autoAlpha: 0, y: 14, duration: 0.55, ease: 'power3.out' });
+        gsap.from('.frame:not([hidden])', { autoAlpha: 0, y: 14, duration: 0.48, stagger: 0.04, ease: 'power3.out' });
+      }
+    })();
+  </script>
+</body>
+</html>
