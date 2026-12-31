@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Media &amp; Photography &middot; Sharvin</title>
+  <meta name="description" content="Color-grading vectorscope archive featuring original photography from @sharvin.clicks alongside video and creative edits by Sharvin Tejasvi.">
+  <meta property="og:title" content="Media &amp; Photography · Sharvin Tejasvi">
+  <meta property="og:description" content="Explore photography from @sharvin.clicks ranked interactively by hue and saturation.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -981,7 +985,7 @@
           <h1>Media &amp; Photography</h1>
           <span class="archive-sub" id="archive-sub">Color-ranked archive</span>
         </div>
-        <div class="archive-count" id="archive-count"><b>6</b> / 34</div>
+        <div class="archive-count" id="archive-count"><b>6</b> / 41</div>
       </div>
       <ul class="grid" id="grid"></ul>
     </section>
@@ -1052,7 +1056,7 @@
   <div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
     <div class="info-card">
       <h2 id="info-title">Media &amp; Photography</h2>
-      <p>Frames, clips, and edits shot by Sharvin Tejasvi. Every image is sampled onto the colour wheel on the left so you can explore the archive by hue and saturation.</p>
+      <p>Frames, clips, and edits shot by Sharvin Tejasvi, featuring original photography from <a href="https://www.instagram.com/sharvin.clicks/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">@sharvin.clicks</a>. Every image is sampled onto the colour wheel on the left so you can explore the archive by hue and saturation.</p>
       <button type="button" id="info-close">Close</button>
     </div>
   </div>
@@ -1068,12 +1072,147 @@
         gsap.registerPlugin(Flip);
       }
 
-      // Exact verified 34-file archive across photo (10) + video (9) + creative (15)
+      // Exact verified 41-file archive: photo (17 @sharvin.clicks) + video (9) + creative (15)
+      const SHARVIN_CLICKS_PHOTOS = [
+        {
+          id: 'clicks-01-DFc31ewBcBJ',
+          title: 'Morning Chai Break',
+          desc: 'Street portrait of a man sipping tea in white kurta and topi outside a corner shop.',
+          thumb: 'assets/media-clicks/clicks-01-DFc31ewBcBJ.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc31ewBcBJ/',
+          w: 863, h: 1080
+        },
+        {
+          id: 'clicks-02-DFc3H_2hsG0',
+          title: 'Winged Pause',
+          desc: 'Blue-tailed butterfly resting on a fingertip against misty green garden foliage.',
+          thumb: 'assets/media-clicks/clicks-02-DFc3H_2hsG0.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc3H_2hsG0/',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-03-DFc2wBAhomA',
+          title: 'Motion & Grass',
+          desc: 'Slow-shutter point-of-view frame looking down across sunlit blades of grass.',
+          thumb: 'assets/media-clicks/clicks-03-DFc2wBAhomA.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc2wBAhomA/',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-04-DKux0g1BeZJ',
+          title: 'Golden Hour Walk',
+          desc: 'Candid evening frame of a Sikh father pushing his daughter in a wheelchair.',
+          thumb: 'assets/media-clicks/clicks-04-DKux0g1BeZJ.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DKux0g1BeZJ/',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-05-DGY06JIMb35-s1',
+          title: 'Sanctum Courtyard',
+          desc: 'Warm golden glow inside an ornate temple hall during evening darshan.',
+          thumb: 'assets/media-clicks/clicks-05-DGY06JIMb35-s1.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DGY06JIMb35/?img_index=1',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-06-DGY06JIMb35-s2',
+          title: 'Radhe Radhe',
+          desc: 'Vibrant marigold and rose floral garlands framing the Radha Krishna shrine.',
+          thumb: 'assets/media-clicks/clicks-06-DGY06JIMb35-s2.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DGY06JIMb35/?img_index=2',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-07-DF4fxKfsMHn-s1',
+          title: 'Crimson Walkway',
+          desc: 'Sun-dappled park path lined with rust-red and amber canopy trees.',
+          thumb: 'assets/media-clicks/clicks-07-DF4fxKfsMHn-s1.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DF4fxKfsMHn/?img_index=1',
+          w: 1080, h: 1080
+        },
+        {
+          id: 'clicks-08-DF4fxKfsMHn-s2',
+          title: 'Park at Dusk',
+          desc: 'Soft late-afternoon light across the lawn framing a slender tree and bust statue.',
+          thumb: 'assets/media-clicks/clicks-08-DF4fxKfsMHn-s2.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DF4fxKfsMHn/?img_index=2',
+          w: 1080, h: 1080
+        },
+        {
+          id: 'clicks-09-DF4fxKfsMHn-s3',
+          title: 'Cobalt Trail',
+          desc: 'Deep blue twilight sky rising over curved walking paths and vintage park lamps.',
+          thumb: 'assets/media-clicks/clicks-09-DF4fxKfsMHn-s3.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DF4fxKfsMHn/?img_index=3',
+          w: 1080, h: 1080
+        },
+        {
+          id: 'clicks-11-DFc55gJh29E-s1',
+          title: 'Violet Bloom I',
+          desc: 'Shallow-focus macro study of a purple wildflower set against soft garden bokeh.',
+          thumb: 'assets/media-clicks/clicks-11-DFc55gJh29E-s1.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc55gJh29E/?img_index=1',
+          w: 1080, h: 1080
+        },
+        {
+          id: 'clicks-12-DFc55gJh29E-s2',
+          title: 'Violet Bloom II',
+          desc: 'Magenta twin petals catching direct afternoon sunlight in close-up detail.',
+          thumb: 'assets/media-clicks/clicks-12-DFc55gJh29E-s2.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc55gJh29E/?img_index=2',
+          w: 1080, h: 1080
+        },
+        {
+          id: 'clicks-13-DFc55gJh29E-s3',
+          title: 'Violet Bloom III',
+          desc: 'Centered five-petal study framed against a bright lime-green meadow blur.',
+          thumb: 'assets/media-clicks/clicks-13-DFc55gJh29E-s3.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc55gJh29E/?img_index=3',
+          w: 1080, h: 1080
+        },
+        {
+          id: 'clicks-14-DFc5wULhysu',
+          title: 'Skyward Branches',
+          desc: 'Delicate autumn leaves silhouetted upward against a crisp cyan sky.',
+          thumb: 'assets/media-clicks/clicks-14-DFc5wULhysu.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc5wULhysu/',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-15-DFc5X-cB5oY-s1',
+          title: 'Blush Periwinkle',
+          desc: 'Edge-to-edge macro of a soft pink blossom radiating from a crimson core.',
+          thumb: 'assets/media-clicks/clicks-15-DFc5X-cB5oY-s1.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc5X-cB5oY/?img_index=1',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-16-DFc5X-cB5oY-s2',
+          title: 'Magenta Bud',
+          desc: 'Unopening flower bud glowing in sharp contrast against deep green stems.',
+          thumb: 'assets/media-clicks/clicks-16-DFc5X-cB5oY-s2.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc5X-cB5oY/?img_index=2',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-17-DFc5PRuhslG',
+          title: 'Anyone?',
+          desc: 'Quiet wooden chessboard set beside a waterfall mural on a rainy afternoon.',
+          thumb: 'assets/media-clicks/clicks-17-DFc5PRuhslG.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc5PRuhslG/',
+          w: 864, h: 1080
+        },
+        {
+          id: 'clicks-18-DFc5B2RhlYD',
+          title: 'Old City Mist',
+          desc: 'Lone backlit figure crossing a quiet street beneath a towering temple spire.',
+          thumb: 'assets/media-clicks/clicks-18-DFc5B2RhlYD.webp',
+          url: 'https://www.instagram.com/sharvin.clicks/p/DFc5B2RhlYD/',
+          w: 864, h: 1080
+        }
+      ];
+
       const VERIFIED_THUMBS = new Set([
-        // photo (10)
-        'christmas-market-photos', 'slieve-gullion-cars', 'cu-hike', 'ajay-and-gunjan',
-        'jp-morgan-x-dkit', 'student-training-and-mental-health-fair', 'dkit10k',
-        'much-grange-open-day', 'russells-saloon-event', 'belfast-barber-conference',
         // video (9)
         'fund-our-future', 'breakfast-club', 'russell-s-saloon-halloween', 'grief',
         'canopy-ig-video', 'kayzee-moon', 'oneword-muchgrange',
@@ -1107,7 +1246,35 @@
       const thumbDims = (typeof THUMB_WH !== 'undefined' && THUMB_WH) ? THUMB_WH : {};
 
       const frames = [];
-      ['photo', 'video', 'creative'].forEach(cat => {
+      SHARVIN_CLICKS_PHOTOS.forEach(item => {
+        const ratio = item.w / item.h;
+        frames.push({
+          id: item.id,
+          key: item.id,
+          cat: 'photo',
+          sectionLabel: SECTION_LABELS.photo,
+          title: item.title,
+          desc: item.desc,
+          url: item.url,
+          via: 'Instagram · @sharvin.clicks',
+          thumb: item.thumb,
+          w: item.w,
+          h: item.h,
+          ratio,
+          isWide: ratio > 1.25,
+          hsl: [25, 5, 50],
+          palette: ['#232220', '#484644', '#757270', '#a29e9a', '#d6d4ce'],
+          paletteTones: [],
+          dots: [],
+          hist: null,
+          sampled: false,
+          score: 0,
+          el: null,
+          matchEl: null,
+          swatchesEl: null
+        });
+      });
+      ['video', 'creative'].forEach(cat => {
         (sectionMap.get(cat) || []).forEach(item => {
           if (!item || !item[5] || !VERIFIED_THUMBS.has(item[5])) return;
           const key = item[5];
@@ -1926,7 +2093,7 @@
         setCommittedFrame(null);
       };
 
-      // Build all 34 keyed DOM nodes once (zero innerHTML wiping during drag!)
+      // Build all keyed DOM nodes once (zero innerHTML wiping during drag!)
       frames.forEach(f => {
         const li = document.createElement('li');
         li.className = 'frame' + (f.isWide ? ' is-wide' : '');
@@ -1935,13 +2102,13 @@
 
         const ratioLabel = f.w && f.h ? `${(f.w / f.h).toFixed(2)}:1` : '';
         const bgMarkup = f.isWide
-          ? `<img class="frame-bg" src="${esc(f.thumb)}" alt="" aria-hidden="true" loading="lazy">`
+          ? `<img class="frame-bg" src="${esc(f.thumb)}" alt="" aria-hidden="true" decoding="async">`
           : '';
 
         li.innerHTML = `
           <button type="button" class="frame-trigger" aria-label="Open ${esc(f.title)} in grading lightbox">
             ${bgMarkup}
-            <img class="frame-img" src="${esc(f.thumb)}" alt="${esc(f.title)}" loading="lazy">
+            <img class="frame-img" src="${esc(f.thumb)}" alt="${esc(f.title)}" decoding="async">
             <div class="frame-badges">
               <span class="badge">${esc(CAT_SHORT[f.cat])}</span>
               <span class="badge"><i class="badge-dot"></i><span class="match-pct">--%</span></span>
@@ -2295,7 +2462,7 @@
         }
       });
 
-      // Background-sample all 34 images cleanly
+      // Background-sample all archive images cleanly
       let pendingRedraw = false;
       let sampleSortTimer = 0;
       frames.forEach(f => {
